@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Code Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>💻 AI Code Assistant</h1>
+
+    <form method="POST">
+
+        <label>Programming Language</label>
+
+        <select name="language">
+            <option>Python</option>
+            <option>C</option>
+            <option>C++</option>
+            <option>Java</option>
+            <option>JavaScript</option>
+            <option>HTML</option>
+            <option>CSS</option>
+            <option>SQL</option>
+        </select>
+
+        <br><br>
+
+        <label>Task</label>
+
+        <select name="task">
+            <option>Generate Code</option>
+            <option>Explain Code</option>
+            <option>Debug Code</option>
+            <option>Optimize Code</option>
+        </select>
+
+        <br><br>
+
+        <label>Enter Prompt</label>
+
+        <textarea
+        name="prompt"
+        placeholder="Example: Generate Binary Search in Python"
+        required></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Generate
+        </button>
+
+    </form>
+
+    {% if result %}
+
+    <h2>Result</h2>
+
+    <textarea rows="20">{{ result }}</textarea>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
